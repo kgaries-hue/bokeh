@@ -9,6 +9,8 @@ include src/bokeh/util/sampledata.json
 include src/bokeh/_sri.json
 include src/bokeh/LICENSE.txt
 include src/bokeh/py.typed
+# include shell completion scripts
+graft completions
 # include generated notebook frontends
 include src/bokeh/jupyter/anywidget.js
 include src/bokeh/jupyter/logotype.svg

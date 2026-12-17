@@ -288,25 +288,15 @@ different local version instead, set the ``BOKEHJS_ACTION`` environment variable
       which also removes the previous BokehJS build and reinstalls the
       JavaScript dependencies and matching Chromium browser first.
 
-.. tip::
-    To complete ``bokeh`` subcommands and options in your shell (see
-    :ref:`install_completion`), generate the completion script every time a
-    shell starts, rather than saving it once. This way it always matches the
-    command line arguments of your current checkout. Add this line to your
-    ``~/.bashrc``:
+.. note::
+    The scripts in ``completions/`` complete the ``bokeh`` command in bash and
+    zsh (see :ref:`install_completion`). After changing subcommands, their
+    arguments or Bokeh's settings, generate them again and commit the result:
 
     .. code-block:: sh
 
-        command -v bokeh >/dev/null && eval "$(bokeh completion bash)"
-
-    or this one to your ``~/.zshrc``, after ``compinit``:
-
-    .. code-block:: sh
-
-        command -v bokeh >/dev/null && source <(bokeh completion zsh)
-
-    The ``command -v`` check skips this in shells where ``bokeh`` isn't
-    available, e.g. outside of ``pixi shell``.
+        bokeh completion bash > completions/bokeh
+        bokeh completion zsh > completions/_bokeh
 
 .. _contributor_guide_setup_interpreter:
 

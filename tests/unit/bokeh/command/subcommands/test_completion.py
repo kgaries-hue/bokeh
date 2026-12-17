@@ -27,6 +27,7 @@ import pytest
 # Bokeh imports
 from bokeh.command.bootstrap import build_parser, main
 from bokeh.command.subcommand import Argument, Subcommand
+from tests.support.util.project import TOP_PATH
 from tests.support.util.types import Capture
 
 # Module under test
@@ -105,6 +106,11 @@ def test_commands() -> None:
 
     settings = next(command for command in commands if command.name == "settings")
     assert "browser" in settings.positionals[0].values.words
+
+@pytest.mark.parametrize(("shell", "name"), [("bash", "bokeh"), ("zsh", "_bokeh")])
+def test_packaged_scripts_are_up_to_date(shell: str, name: str, capsys: Capture) -> None:
+    packaged = (TOP_PATH / "completions" / name).read_text(encoding="utf-8")
+    assert _script(shell, capsys) == packaged, f"run: bokeh completion {shell} > completions/{name}"
 
 def test_bash_script(capsys: Capture) -> None:
     script = _script("bash", capsys)

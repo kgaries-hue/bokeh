@@ -42,14 +42,11 @@ def test_release_docs_require_map_keys(
     assert not system.directories
 
 
-@pytest.mark.parametrize("section", ["host", "run"])
-def test_conda_recipe_dependencies_match_project_dependencies(section: str) -> None:
-    # Host requirements include the run requirements, because generating
-    # completion scripts during the build imports Bokeh.
+def test_conda_recipe_dependencies_match_project_dependencies() -> None:
     with open(TOP_PATH / "pyproject.toml", "rb") as pyproject:
         project_dependencies = tomllib.load(pyproject)["project"]["dependencies"]
     with open(TOP_PATH / "conda/recipe/recipe.yaml") as recipe:
-        conda_dependencies = yaml.safe_load(recipe)["requirements"][section]
+        conda_dependencies = yaml.safe_load(recipe)["requirements"]["run"]
 
     def constraints(requirements: list[str]) -> dict[str, str]:
         parsed = (Requirement(requirement) for requirement in requirements)
@@ -57,8 +54,6 @@ def test_conda_recipe_dependencies_match_project_dependencies(section: str) -> N
 
     actual = constraints(conda_dependencies)
     assert actual.pop("python") == ">=3.13"
-    if section == "host":
-        assert actual.pop("pip") == ""
     assert actual == constraints(project_dependencies)
 
 
